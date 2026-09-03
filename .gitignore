@@ -1,0 +1,55 @@
+# --- Free Pascal / Lazarus ---
+*.o
+*.ppu
+*.a
+*.or
+*.res
+*.compiled
+*.lps
+ppas.sh
+link*.res
+out/
+lib/
+backup/
+
+# --- Delphi ---
+*.dcu
+*.identcache
+*.local
+*.stat
+*.drc
+*.map
+*.dres
+*.rsm
+*.tvsconfig
+*.dproj.local
+*.groupproj.local
+__history/
+__recovery/
+Win32/
+Win64/
+Android/
+Android64/
+Linux64/
+OSX64/
+OSXARM64/
+iOSDevice64/
+iOSSimARM64/
+
+# --- Built check programs and samples (extensionless on POSIX) ---
+# Sources are kept; the binaries built beside them are not.
+tests/low/check-*
+tests/high/check-*
+samples/*-demo
+!tests/low/*.dpr
+!tests/high/*.dpr
+!samples/*.dpr
+!*.inc
+
+# --- Test run output ---
+# tests/expected/ is checked in on purpose: it is the golden data.
+tests/actual/
+
+# --- Editors / OS ---
+*~
+.DS_Store

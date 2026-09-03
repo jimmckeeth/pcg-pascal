@@ -115,9 +115,9 @@ tests/
   run-tests.sh
 samples/      readable demo programs
 docs/         the PCG paper
-pcg-c/        reference C implementation          (submodule)
-pcg-cpp/      reference C++ implementation        (submodule)
-NIST-Statistical-Test-Suite/                      (submodule)
+subs/pcg-c/        reference C implementation          (submodule)
+subs/pcg-cpp/      reference C++ implementation        (submodule)
+subs/NIST-Statistical-Test-Suite/                      (submodule)
 ```
 
 Clone with submodules, or fetch them afterwards:

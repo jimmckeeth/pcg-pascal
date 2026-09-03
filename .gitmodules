@@ -1,9 +1,9 @@
 [submodule "pcg-c"]
-	path = pcg-c
+	path = subs/pcg-c
 	url = https://github.com/imneme/pcg-c.git
 [submodule "NIST-Statistical-Test-Suite"]
-	path = NIST-Statistical-Test-Suite
+	path = subs/NIST-Statistical-Test-Suite
 	url = https://github.com/terrillmoore/NIST-Statistical-Test-Suite
 [submodule "pcg-cpp"]
-	path = pcg-cpp
+	path = subs/pcg-cpp
 	url = https://github.com/imneme/pcg-cpp

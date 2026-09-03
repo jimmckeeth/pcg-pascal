@@ -6,9 +6,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 An Object Pascal (Delphi + Free Pascal) port of the PCG random number generator family.
 
-**Scaffolding is complete; the library itself is not written yet.** In place: the reference
-submodules, the migrated golden test data, the build harness (`Makefile`), and the test runner
-(`tests/run-tests.sh`). `src/` is empty — that is the work.
+**Scaffolding is complete. `PCG.Variants` is done for 8/16/32/64-bit state and verified
+against the golden data.** Still to write: `PCG.UInt128` + the 128-bit variants, `PCG.Random`
+(the high-level alias layer), `PCG.Global`, `PCG.Entropy`, the shared check-program driver, and
+the check programs themselves.
+
+`src/PCG.Variants.pas` is **mechanically generated** by `tools/gen-pcg-variants.py` — edit the
+generator, not the unit, and re-run `python3 tools/gen-pcg-variants.py` from the repo root. The
+C header was itself produced by preprocessor metaprogramming over the same grid; hand-writing
+~2200 lines of near-identical Pascal would just invite transcription errors.
 
 Target dialect: Free Pascal `{$MODE DELPHI}` plus recent Delphi, from one set of sources.
 Only FPC is installed here, so Delphi compatibility is maintained by discipline: stick to the
@@ -28,6 +34,9 @@ than in compiler flags or project settings.
   matching binary, so each program maps 1:1 onto `tests/expected/<group>/<name>.out`.
 - **Testing is golden-output diff first**, DUnitX wrapper later (phase 2). The diff stays the
   source of truth; the wrapper would only report it.
+- **Low-level names map to C by a fixed rule**, documented at the top of `PCG.Variants.pas`:
+  `pcg_setseq_64_xsh_rr_32_random_r` → `PCG_SetSeq64_XSH_RR_32_Random`. Keep it mechanical so
+  the unit stays diffable against `pcg_variants.h`.
 
 ## Commands
 
@@ -48,6 +57,16 @@ tests/high/check-pcg32 -r 10     # 10 rounds, entropy-seeded (will NOT match gol
 
 The runner reports matched / mismatched / not-built separately and only fails on mismatch, so
 it is usable from the first day of the port. Diffs land in `tests/actual/<group>/<name>.diff`.
+
+```sh
+make verify                          # check PCG.Variants against the golden data
+python3 tools/gen-pcg-variants.py    # regenerate src/PCG.Variants.pas
+```
+
+`make verify` exists because `make test` currently reports 74 not-built and therefore proves
+nothing. It generates a program from the golden `.out` files and checks every non-128-bit
+low-level variant four ways — raw values, `Advance(-n)` round-trip, 65 coins, 33 dice — for 160
+assertions. Retire it once the check programs land.
 
 Reference implementations, for regenerating or cross-checking:
 

@@ -29,7 +29,7 @@ LOWBIN    := $(LOWSRC:.dpr=)
 HIGHBIN   := $(HIGHSRC:.dpr=)
 SAMPLEBIN := $(SAMPLESRC:.dpr=)
 
-.PHONY: all lib tests samples test check strict clean distclean help
+.PHONY: all lib tests samples test check verify strict clean distclean help
 .SUFFIXES:
 
 all: lib tests samples
@@ -62,6 +62,11 @@ samples: lib $(SAMPLEBIN)
 test check: all
 	@sh tests/run-tests.sh
 
+# Interim check for the period before the check programs exist: verifies
+# PCG.Variants directly against the golden data.  See tools/verify-variants.py.
+verify: lib
+	@python3 tools/verify-variants.py
+
 # Warnings become errors.  Use before committing; not the default, because a
 # port in progress legitimately has unused-parameter warnings.
 strict: FPCFLAGS += -Sew
@@ -83,6 +88,7 @@ help:
 	@echo '  lib       compile the library units in $(SRCDIR)/ only'
 	@echo '  tests     build the check programs'
 	@echo '  test      build everything, then diff against tests/expected/'
+	@echo '  verify    check PCG.Variants against the golden data (interim)'
 	@echo '  strict    rebuild with warnings treated as errors'
 	@echo '  clean     remove build output'
 	@echo ''

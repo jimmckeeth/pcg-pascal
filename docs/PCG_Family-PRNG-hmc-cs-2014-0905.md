@@ -74,9 +74,9 @@ more. In short, generator quality matters and quality has many dimensions.
 The idea of solving problems using machine-generated random numbers has
 been with us since 1949, being ﬁrst applied by a team at Los Alamos (led by Nicholas
 
-a. SmallCrush battery
+![image-20260903152843046](./figure-1.png)
 
-b. LinearComp, four sizes
+		a. SmallCrush battery	b. LinearComp, four sizes
 
 Figure 1 Almost all generators in widespread use don’t survive very minimal statistical
 scrutiny from TestU01 [29]. Even one failure indicates a problem.
@@ -271,11 +271,9 @@ can reveal ﬂaws, but they cannot fully characterize the required properties. E
 testing is required, using tests that are themselves founded on a mathematical under-
 standing of the behavior of random systems. In practice, empirical tests have felled
 
-3 Although similar sentiments have been uttered by many, this variant of the saying is usually at-
+3 Although similar sentiments have been uttered by many, this variant of the saying is usually attributed to Jan L.A. van de Snepscheut.
 
-tributed to Jan L.A. van de Snepscheut.
-
-5
+![image-20260903153030986](./figure-2.png)
 
 Figure 2 Combined test failures for Crush and BigCrush from TestU01 for a number
 of common generators. Zero failures are desired. Many well-respected generators fail.
@@ -419,7 +417,7 @@ mance. In particular, XorShift* 64/32 performs well,5 but perhaps some readers a
 4 Full details of test setup and methodology are given in Section 10.
 5 There are other XorShift-based generators that perform similarly [45, 46], but XorShift* 64/32 works
 
-8
+![image-20260903153223205](./figure-3.png)
 
 Figure 3 Time performance of different generators running SmallCrush. Only a few of
 the generators that pass BigCrush are fast. The shaded lower parts of the graph represent
@@ -458,9 +456,9 @@ battery are shaded diﬀerently (in green if you’re viewing the graph in color
 
 as an acceptable placeholder for them. These other generators are discussed brieﬂy in Section 9.
 
-9
+![image-20260903153319241](./figure-4.png)
 
-LCG32MinstdUnixRandomDrand48Hellekalek1995KnuthBMersenneTwisterWellrng512aTaus88Lfsr258Ecuyer1988MRG32k3aRanlux48Arc4RandomRanRanQ1XorWowXorShift64/32XorShift96/32XorShift128/32XorShift*64/32LCG64/32LCG96/32LCG128/64LCG32MinstdUnixRandomDrand48Hellekalek1995KnuthBMersenneTwisterWellrng512aTaus88Lfsr258Ecuyer1988MRG32k3aRanlux48Arc4RandomRanRanQ1XorWowXorShift64/32XorShift96/32XorShift128/32XorShift*64/32LCG64/32LCG96/32LCG128/64024681012Time(seconds)3863Figure 4 Space usage of different generators. As with Figure 3, the seven generators
+Figure 4 Space usage of different generators. As with Figure 3, the seven generators
 that pass statistic tests are shaded differently, but here the group is divided in two—four
 generators that pass TestU01 but have some disuniformity when used as 32-bit generators
 are shaded differently. Only a few of the generators that pass BigCrush are modestly
@@ -719,42 +717,9 @@ few are required—only 23 for a 50% chance (and 70 for a 99.9% chance). Speci�
 after seeing only 23 people, there will obviously be at least 365 − 23 = 342 birthdays
 that we have not seen at all, but it is also likely that two people will share a birthday
 because the probability that all 23 people will avoid sharing a birthday is
-
-(cid:18)
-
-1 −
-
-1 ×
-
-(cid:19)
-
-1
-365
-
-(cid:18)
-
-×
-
-1 −
-
-(cid:19)
-
-2
-365
-
-× · · · ×
-
-(cid:18)
-
-1 −
-
-(cid:19)
-
-,
-
-22
-365
-
+$$
+1 * (1 - \frac{1}{365}) * (1 - \frac{2}{365}) * ... * (1 - \frac{22}{365})
+$$
 which works out to be approximately 0.49 (i.e., 49%).
 
 Figure 5(a) applies the same idea to our random-number–generation example, so
@@ -791,13 +756,15 @@ it will have no choice whatsoever about what to output. And that is not random a
 But that is the condition imposed by uniformity, which insists that when we complete
 the period every number has been output exactly 65536 times (to avoid bias).
 
-15
+![image-20260903153928328](./figure-5a.png)
 
 a. Birthday Problem,
 
 b = 32,
 
 r = 32, n = 216
+
+![image-20260903154019790](./figure-5b.png)
 
 b. Generalized Birthday Problem,
 r = 16, n = 232 −

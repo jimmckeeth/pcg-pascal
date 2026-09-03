@@ -2,7 +2,7 @@ SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
 PackageName: pcg-pascal
 PackageOriginator: Jim McKeeth
-PackageHomePage: https://www.pcg-random.org
+PackageHomePage: https://github.com/jimmckeeth/pcg-pascal
 PackageLicenseDeclared: (MIT OR Apache-2.0)
 PackageComment: <text>Object Pascal port of the PCG random number generators.
 Derived from pcg-c and pcg-cpp by Melissa O'Neill <oneill@pcg-random.org> and

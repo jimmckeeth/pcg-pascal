@@ -7,8 +7,8 @@ diffs the two.
 
 ## Provenance of `expected/`
 
-Copied verbatim from the `pcg-c` submodule at commit
-`83252d9c23df9c82ecb42210afed61a7b42402d7`:
+Copied verbatim from [`pcg-c` at commit
+`83252d9c23df9c82ecb42210afed61a7b42402d7`](https://github.com/imneme/pcg-c/tree/83252d9c23df9c82ecb42210afed61a7b42402d7):
 
 | Here | From |
 | --- | --- |
@@ -22,9 +22,9 @@ visible diff rather than a silent change in what we test against.
 To re-capture after intentionally bumping the `pcg-c` submodule:
 
 ```sh
-cd pcg-c && make && cd test-high && sh run-tests.sh   # regenerates its own actual/
-cp pcg-c/test-high/expected/*.out tests/expected/high/
-cp pcg-c/test-low/expected/*.out  tests/expected/low/
+cd subs/pcg-c && make && cd test-high && sh run-tests.sh   # regenerates its own actual/
+cp subs/pcg-c/test-high/expected/*.out tests/expected/high/
+cp subs/pcg-c/test-low/expected/*.out  tests/expected/low/
 ```
 
 ## Why 74 golden files and not 96

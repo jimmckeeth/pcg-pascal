@@ -1,5 +1,7 @@
 # PCG RNG — Object Pascal Edition
 
+Related projects: [DelphiCSPRNG](https://github.com/jimmckeeth/DelphiCSPRNG) | [prng-pascal](https://github.com/jimmckeeth/prng-pascal)
+
 [PCG-Random website]: https://pcg-random.org "A Family of Better Random Number Generators"
 
 An Object Pascal implementation of the PCG family of random number generators —
